@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة الأجر الصافي بالمغرب 2026 | حاسبات</title>
+<meta name="description" content="حاسبة الأجر الصافي في المغرب 2026: من الأجر الخام إلى الصافي في اليد مع تفصيل CNSS وAMO والمصاريف المهنية والضريبة على الدخل والأعباء العائلية.">
+<meta name="theme-color" content="#0f766e">
+<link rel="canonical" href="https://hasibat.web.app/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Ctext x='50' y='70' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'%3E%D8%AD%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark">ح</span>
+      <span class="brand-name">حاسبات</span>
+    </a>
+    <span class="badge-year">قواعد 2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>حاسبة الأجر الصافي</h1>
+    <p class="lede">من الأجر الخام إلى الأجر الصافي في اليد، مع تفصيل كل خصم. للقطاع الخاص، حسب القواعد المعمول بها في 2026.</p>
+  </section>
+
+  <section class="card form-card">
+    <form id="calc-form" novalidate>
+      <div class="field">
+        <label for="gross">الأجر الشهري الخام (درهم)</label>
+        <div class="input-wrap">
+          <input id="gross" name="gross" type="number" inputmode="decimal" min="0" step="0.01" value="5000" autocomplete="off">
+          <span class="unit">درهم</span>
+        </div>
+        <p class="hint">الأجر الخام الشهري قبل أي خصم.</p>
+      </div>
+
+      <div class="field">
+        <label for="dependants">عدد الأشخاص المتحمَّلين</label>
+        <select id="dependants" name="dependants">
+          <option value="0">0</option>
+          <option value="1" selected>1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+        </select>
+        <p class="hint">الزوج(ة) والأبناء، في حدود 6 أشخاص.</p>
+      </div>
+
+      <button type="submit" class="btn">احسب الأجر الصافي</button>
+    </form>
+  </section>
+
+  <section id="result" class="card result-card" hidden aria-live="polite">
+    <p class="result-label">الأجر الصافي في اليد</p>
+    <p class="result-value"><span id="net-value">0</span> <span class="result-unit">درهم</span></p>
+    <p class="result-sub" id="net-annual"></p>
+
+    <table class="breakdown">
+      <tbody>
+        <tr><th>الأجر الخام</th><td id="row-gross"></td></tr>
+        <tr><th>CNSS (التقاعد والتعويضات)</th><td id="row-cnss" class="neg"></td></tr>
+        <tr><th>AMO (التغطية الصحية)</th><td id="row-amo" class="neg"></td></tr>
+        <tr class="sub"><th>المصاريف المهنية</th><td id="row-fp" class="neg"></td></tr>
+        <tr class="total"><th>الدخل الخاضع للضريبة</th><td id="row-taxable"></td></tr>
+        <tr><th>الضريبة على الدخل قبل الأعباء</th><td id="row-ir-gross" class="neg"></td></tr>
+        <tr><th>خصم الأعباء العائلية</th><td id="row-family" class="pos"></td></tr>
+        <tr class="total"><th>الضريبة على الدخل (IR)</th><td id="row-ir" class="neg"></td></tr>
+        <tr class="grand"><th>الأجر الصافي</th><td id="row-net"></td></tr>
+      </tbody>
+    </table>
+
+    <p class="rate-note" id="fp-note"></p>
+  </section>
+
+  <section class="card explain">
+    <h2>كيف يُحسب كل سطر</h2>
+    <dl>
+      <dt>CNSS</dt>
+      <dd>4,48% من الأجر الخام، على أساس لا يتجاوز 6.000 درهم في الشهر. أي أن الحد الأقصى للاقتطاع هو 268,80 درهم.</dd>
+
+      <dt>AMO</dt>
+      <dd>2,26% من الأجر الخام كاملاً، بدون سقف.</dd>
+
+      <dt>المصاريف المهنية</dt>
+      <dd>35% من الأجر الخام السنوي إذا لم يتجاوز 78.000 درهم، و25% إذا تجاوزه، على ألا يتعدى الخصم 35.000 درهم في السنة.</dd>
+
+      <dt>الضريبة على الدخل (IR)</dt>
+      <dd>تُطبَّق على الدخل الصافي الخاضع للضريبة (الأجر الخام ناقص CNSS وAMO والمصاريف المهنية) حسب الجدول التصاعدي: 0% حتى 40.000 درهم في السنة، ثم 10% و20% و30% و34% و37%.</dd>
+
+      <dt>الأعباء العائلية</dt>
+      <dd>600 درهم في السنة عن كل شخص متحمَّل (50 درهم في الشهر)، في حدود 6 أشخاص. تُخصم من الضريبة نفسها، لا من الدخل الخاضع لها.</dd>
+    </dl>
+    <p class="disclaimer">هذه الحاسبة أداة تقديرية للقطاع الخاص. قد تختلف الأرقام الفعلية بسبب تعويضات معفاة، أو تعويضات عن الأقدمية، أو اشتراك في تقاعد تكميلي، أو وضعيات خاصة. المرجع هو كشف الأجر الذي يصدره المشغّل.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-title">المصادر (قواعد 2026)</p>
+    <ul class="sources">
+      <li><a href="https://www.tax.gov.ma/wps/portal/DGI/Vos-impots-procedures/Impots-sur-le-revenu" target="_blank" rel="noopener">المديرية العامة للضرائب — الضريبة على الدخل (نسب المصاريف المهنية 35%/25% وسقف 35.000 درهم، وخصم 600 درهم لكل شخص متحمَّل)</a></li>
+      <li><a href="https://ccme.ma/files/CGI%2B2026%2BFR.pdf" target="_blank" rel="noopener">المدونة العامة للضرائب 2026 — المادة 59 (المصاريف المهنية)، المادة 73 (جدول الضريبة)، المادة 74 (الأعباء العائلية)</a></li>
+      <li><a href="https://www.assurancemaladie.ma/lagence/presentation/la-couverture-medicale-de-base/amo/secteur-prive/" target="_blank" rel="noopener">الوكالة الوطنية للتأمين الصحي — نسب الاشتراك في AMO للقطاع الخاص</a></li>
+      <li><a href="https://www.acaps.ma/sites/default/files/2025-02/fiche_synthetique_cnss.pdf" target="_blank" rel="noopener">ACAPS — النظام العام للضمان الاجتماعي: نسب CNSS والسقف 6.000 درهم/شهر</a></li>
+      <li><a href="https://www.cleiss.fr/docs/cotisations/maroc.html" target="_blank" rel="noopener">CLEISS — جدول الاشتراكات بالمغرب (تفصيل الحصة الأجيرية)</a></li>
+    </ul>
+    <p class="footer-note">حاسبات — أدوات مغربية مجانية. لا تسجيل، لا إعلانات، لا تتبع.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
