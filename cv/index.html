@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مولّد السيرة الذاتية بالعربية | حاسبات</title>
+<meta name="description" content="أنشئ سيرة ذاتية احترافية بالعربية أو الفرنسية أو الإنجليزية مجاناً، مباشرة من متصفحك، وحمّلها PDF بجودة طباعة.">
+<meta name="theme-color" content="#0f766e">
+<link rel="canonical" href="https://hasibat.web.app/cv/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Ctext x='50' y='70' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'%3E%D8%AD%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="cv.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="/" aria-label="حاسبات — الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">ح</span>
+      <span class="brand-name">حاسبات</span>
+    </a>
+    <span class="crumb">مولّد السيرة الذاتية</span>
+    <button id="btn-print" class="btn btn-primary" type="button">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      تحميل PDF
+    </button>
+  </div>
+</header>
+
+<div class="settings" id="settings">
+  <div class="settings-in">
+    <div class="seg" role="group" aria-label="لغة السيرة">
+      <span class="seg-label">اللغة</span>
+      <div class="seg-items" data-seg="output">
+        <button type="button" data-val="ar" class="on">العربية</button>
+        <button type="button" data-val="fr">Français</button>
+        <button type="button" data-val="en">English</button>
+      </div>
+    </div>
+    <div class="seg" role="group" aria-label="القالب">
+      <span class="seg-label">القالب</span>
+      <div class="seg-items" data-seg="template">
+        <button type="button" data-val="classic" class="on">كلاسيكي</button>
+        <button type="button" data-val="modern">عصري</button>
+        <button type="button" data-val="minimal">بسيط</button>
+      </div>
+    </div>
+    <div class="save-state" id="save-state" aria-live="polite">يُحفظ تلقائياً في هذا المتصفح</div>
+  </div>
+</div>
+
+<nav class="tabs" aria-label="تبديل العرض">
+  <button type="button" class="tab on" data-tab="form">تحرير</button>
+  <button type="button" class="tab" data-tab="preview">معاينة</button>
+</nav>
+
+<main class="wrap">
+
+  <section class="panel form-panel" id="panel-form" aria-label="استمارة السيرة الذاتية">
+    <div class="edit-lang">
+      <span class="edit-lang-label">لغة الكتابة</span>
+      <div class="seg-items small" data-seg="edit">
+        <button type="button" data-val="ar" class="on">عربي</button>
+        <button type="button" data-val="intl">Français / English</button>
+      </div>
+    </div>
+    <p class="hint" id="edit-hint"></p>
+    <div id="form"></div>
+    <div class="form-foot">
+      <button type="button" class="btn btn-ghost" id="btn-sample">املأ مثالاً للتجربة</button>
+      <button type="button" class="btn btn-ghost danger" id="btn-reset">مسح كل البيانات</button>
+    </div>
+  </section>
+
+  <section class="panel preview-panel" id="panel-preview" aria-label="معاينة السيرة الذاتية">
+    <div class="preview-bar">
+      <span class="preview-count" id="page-count">صفحة واحدة</span>
+      <span class="preview-note">للطباعة: A4 — هوامش مضبوطة</span>
+    </div>
+    <div class="pages-viewport" id="viewport">
+      <div class="pages" id="pages"></div>
+    </div>
+    <p class="print-hint" id="print-hint">في نافذة الطباعة اختر «حفظ كـ PDF» (Save as PDF)، والمقاس A4.</p>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
