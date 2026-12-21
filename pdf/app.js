@@ -1096,6 +1096,19 @@
     btn.disabled = false;
   });
 
+  /* ---------- واجهة مشتركة للأدوات الإضافية ---------- */
+
+  window.WaraqPdf = {
+    PDFLib: PDFLib, pdfjsLib: pdfjsLib,
+    $: $, $$: $$,
+    readBytes: readBytes, openPdfJs: openPdfJs, openPdfLib: openPdfLib,
+    thumb: thumb, toast: toast, Prog: Prog, fmtSize: fmtSize,
+    baseName: baseName, cleanName: cleanName, resultCard: resultCard,
+    errorCard: errorCard, friendlyError: friendlyError, tick: tick,
+    isPdf: isPdf, bindDrop: bindDrop,
+    makeSortable: makeSortable, orderFromDom: orderFromDom
+  };
+
   /* ---------- البدء ---------- */
 
   window.addEventListener('hashchange', function () {

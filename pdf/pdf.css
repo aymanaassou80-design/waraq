@@ -174,3 +174,76 @@ input[type=text]:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3
   .rotbar{grid-template-columns:1fr 1fr 1fr}
   .rotbar #rot-180{grid-column:auto}
 }
+
+/* ===== تنظيم الصفحات ===== */
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px;margin:0 0 18px}
+.ocard{
+  position:relative;border:2px solid var(--line);border-radius:10px;background:#fff;
+  padding:4px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none
+}
+.ocard.dragging{opacity:.4;border-color:var(--brand);cursor:grabbing}
+.ocard:focus-visible{outline:3px solid var(--brand-soft);border-color:var(--brand)}
+.ocard img{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
+.ocard:not(.loaded) img{display:none}
+.ocard.loaded .oplace{display:none}
+.ocard .oplace{display:grid;place-items:center;aspect-ratio:3/4;color:var(--muted);font-size:13px;font-weight:700}
+.ocard .onum{
+  position:absolute;bottom:5px;inset-inline-start:5px;background:rgba(15,31,28,.8);color:#fff;
+  font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;line-height:1.6
+}
+.ocard .odel{
+  position:absolute;top:-8px;inset-inline-start:-8px;width:26px;height:26px;border-radius:999px;
+  border:1px solid #f0c9c5;background:#fff;color:#b3261e;font-size:16px;line-height:1;cursor:pointer;
+  display:grid;place-items:center;padding:0;box-shadow:0 1px 3px rgba(14,28,25,.15)
+}
+.ocard .odel:hover{background:#fdeceb}
+
+.subopts{border:1px solid var(--line);border-radius:12px;background:#fbfdfd;padding:12px;margin-bottom:12px}
+.togglerow{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14.5px;margin:0;cursor:pointer}
+.togglerow input{width:18px;height:18px;accent-color:var(--brand);margin:0;flex:0 0 auto}
+.checkrow{display:flex;align-items:center;gap:9px;font-weight:500;font-size:14px;margin:8px 0 0;cursor:pointer}
+.checkrow input{width:18px;height:18px;accent-color:var(--brand);margin:0;flex:0 0 auto}
+.subbody{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.subbody .field:last-child{margin-bottom:0}
+.num2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input[type=range]{width:100%;accent-color:var(--brand);height:28px}
+
+.orgbar{margin-top:18px}
+.orgbar .btn{width:100%}
+.privacy-note{display:flex;align-items:center;gap:6px;justify-content:center;margin:10px 0 0;text-align:center}
+
+/* ===== تعبئة النماذج ===== */
+.fscroll{overflow-x:auto;overflow-y:hidden;margin:0 -4px 16px;padding:0 4px}
+.fpages{--zw:1;display:flex;flex-direction:column;gap:14px;width:calc(var(--zw) * 100%)}
+.fpage{position:relative;width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+.fpage canvas{display:block;width:100%;height:auto}
+.flayer{position:absolute;inset:0}
+.finput{
+  position:absolute;box-sizing:border-box;min-width:0;margin:0;padding:0 3px;
+  border:1px solid rgba(15,118,110,.5);background:rgba(231,244,242,.45);border-radius:3px;
+  color:#0b3b36;font-family:inherit;line-height:1.1;overflow:hidden
+}
+.finput:focus{outline:2px solid var(--brand);outline-offset:0;background:#fff;z-index:5}
+.finput[disabled]{background:#eef2f1;border-color:#c9d3d1;color:#41544f}
+textarea.finput{resize:none;padding:2px 3px}
+select.finput{appearance:none;-webkit-appearance:none;background-image:none;padding:0 3px;height:auto}
+input[type=checkbox].finput,input[type=radio].finput{
+  appearance:none;-webkit-appearance:none;display:grid;place-items:center;padding:0;
+  background:rgba(231,244,242,.45);cursor:pointer
+}
+input[type=checkbox].finput:checked{background:var(--brand);border-color:var(--brand)}
+input[type=checkbox].finput:checked::after{content:"";width:55%;height:30%;border:2px solid #fff;border-top:0;border-inline-end:0;transform:rotate(-45deg) translate(5%,-15%)}
+input[type=radio].finput{border-radius:50%}
+input[type=radio].finput:checked{background:radial-gradient(circle,var(--brand) 0 42%,#fff 45%)}
+
+.nofields{border:1px solid #f0dfc5;background:#fffaf1;border-radius:12px;padding:14px;margin-top:14px}
+.nofields h3{margin:0 0 6px;font-size:16px;color:#8a5a10}
+.nofields p{margin:0 0 8px;font-size:13.5px;color:#6b5220;line-height:1.75}
+.nofields p:last-child{margin-bottom:0}
+
+@media (min-width:600px){
+  .ogrid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+  .orgbar .btn{width:auto;min-width:240px}
+  .orgbar{display:flex;flex-direction:column;align-items:flex-start}
+  .privacy-note{justify-content:flex-start;text-align:start;margin-top:8px}
+}
