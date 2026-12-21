@@ -443,6 +443,28 @@ function headPhoto(lang) {
   return `<header class="cv-head">${pic}${name ? `<h1 class="cv-name" dir="auto">${name}</h1>` : ''}${role ? `<p class="cv-role" dir="auto">${role}</p>` : ''}${contact ? `<ul class="cv-contact">${contact}</ul>` : ''}</header>`;
 }
 
+
+function headCentered(lang) {
+  const name = esc(bi(state.person.name, lang)), role = esc(bi(state.person.title, lang));
+  const contact = contactItems(lang);
+  return `<header class="cv-head">${name ? `<h1 class="cv-name" dir="auto">${name}</h1>` : ''}${role ? `<p class="cv-role" dir="auto">${role}</p>` : ''}${contact ? `<ul class="cv-contact">${contact}</ul>` : ''}</header>`;
+}
+
+function headBento(lang) {
+  const p = state.person;
+  const name = esc(bi(p.name, lang)), role = esc(bi(p.title, lang));
+  const initial = (bi(p.name, lang) || p.name.ar || '•').trim().charAt(0);
+  const pic = p.photo ? `<img class="cv-photo" src="${p.photo}" alt="">` : `<div class="monogram" aria-hidden="true">${esc(initial)}</div>`;
+  const contact = contactItems(lang);
+  return `<header class="cv-head">${pic}<div style="min-width:0">${name ? `<h1 class="cv-name" dir="auto">${name}</h1>` : ''}${role ? `<p class="cv-role" dir="auto">${role}</p>` : ''}${contact ? `<ul class="cv-contact">${contact}</ul>` : ''}</div></header>`;
+}
+
+function numHeadings(html) {
+  let n = 0;
+  return html.replace(/<h2>/g, () => `<h2 data-num="${String(++n).padStart(2, '0')}">`);
+}
+const span2 = html => html.replace('<section class="cv-sec">', '<section class="cv-sec span2">');
+
 function headHTML(lang) {
   const p = state.person;
   const name = esc(bi(p.name, lang)) || esc(p.name.ar || '');
@@ -504,6 +526,33 @@ function pageHTML(lang, opts = {}) {
   if (tpl === 'photo') {
     const phSections = [secSummary(lang), secExp(lang), secEdu(lang), secSkills(lang), secLangs(lang), secProjects(lang)].join('');
     return `<div class="${cls}" lang="${lang}" dir="${dir}"><div class="page-inner">${headPhoto(lang)}${phSections}</div></div>`;
+  }
+
+  if (tpl === 'band' && !opts.cont) {
+    const nm = esc(bi(state.person.name, lang)), rl = esc(bi(state.person.title, lang));
+    const ci = contactItems(lang);
+    const initial = (bi(state.person.name, lang) || state.person.name.ar || '•').trim().charAt(0);
+    const pic = state.person.photo ? `<img class="band-photo" src="${state.person.photo}" alt="">` : `<div class="band-mono" aria-hidden="true">${esc(initial)}</div>`;
+    return `<div class="${cls}" lang="${lang}" dir="${dir}">
+      <div class="band"><div class="band-id">${nm ? `<h1 dir="auto">${nm}</h1>` : ''}${rl ? `<p dir="auto">${rl}</p>` : ''}</div>${pic}</div>
+      <div class="band-body"><div class="page-inner">${mainSections}</div>
+        <aside class="band-side">${ci ? `<h3>${T[lang].contact}</h3><ul class="cv-contact">${ci}</ul>` : ''}${sideSections}</aside>
+      </div></div>`;
+  }
+
+  if (tpl === 'executive') {
+    const exSections = [secSummary(lang), secExp(lang), secEdu(lang), secSkills(lang), secLangs(lang), secProjects(lang)].join('');
+    return `<div class="${cls}" lang="${lang}" dir="${dir}"><div class="page-inner">${headCentered(lang)}${exSections}</div></div>`;
+  }
+
+  if (tpl === 'swiss') {
+    const sw = numHeadings([secSummary(lang), secExp(lang), secEdu(lang), secSkills(lang), secLangs(lang), secProjects(lang)].join(''));
+    return `<div class="${cls}" lang="${lang}" dir="${dir}"><div class="page-inner">${headHTML(lang)}${sw}</div></div>`;
+  }
+
+  if (tpl === 'bento') {
+    const bt = span2(secSummary(lang)) + secExp(lang) + secEdu(lang) + secSkills(lang) + secLangs(lang) + span2(secProjects(lang));
+    return `<div class="${cls}" lang="${lang}" dir="${dir}"><div class="page-inner">${headBento(lang)}${bt}</div></div>`;
   }
 
   const single = [secSummary(lang), secExp(lang), secEdu(lang), secSkills(lang), secLangs(lang), secProjects(lang)].join('');
