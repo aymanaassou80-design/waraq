@@ -395,6 +395,54 @@ function secProjects(lang) {
   return `<section class="cv-sec"><h2>${T[lang].projects}</h2>${items}</section>`;
 }
 
+
+/* ---------- عناصر الخط الزمني (قالب مساري) ---------- */
+function fmtPeriodTL(item, lang) {
+  const m = (v, i) => (v && i ? MONTHS[lang][i - 1] + ' ' + v : (v || ''));
+  const s = m(item.start && item.start.y, item.start && item.start.m);
+  const e = item.current ? T[lang].present : m(item.end && item.end.y, item.end && item.end.m);
+  if (s && e) return `${s}<br>${e}`;
+  return s || e || '';
+}
+
+function tlExp(lang) {
+  const list = state.experience.filter(it => bi(it.role, lang) || bi(it.org, lang) || bi(it.desc, lang));
+  if (!list.length) return '';
+  const items = list.map(it => `<div class="tl-item">
+    <div class="tl-date">${fmtPeriodTL(it, lang)}</div>
+    <div class="tl-body">
+      ${bi(it.role, lang) ? `<p class="cv-item-title" dir="auto">${esc(bi(it.role, lang))}</p>` : ''}
+      ${bi(it.org, lang) ? `<p class="cv-item-sub" dir="auto">${esc(bi(it.org, lang))}</p>` : ''}
+      ${bullets(bi(it.desc, lang))}
+    </div></div>`).join('');
+  return `<section class="cv-sec"><h2>${T[lang].experience}</h2><div class="tl">${items}</div></section>`;
+}
+
+function tlEdu(lang) {
+  const list = state.education.filter(it => bi(it.degree, lang) || bi(it.school, lang));
+  if (!list.length) return '';
+  const items = list.map(it => `<div class="tl-item">
+    <div class="tl-date">${fmtPeriodTL(it, lang)}</div>
+    <div class="tl-body">
+      ${bi(it.degree, lang) ? `<p class="cv-item-title" dir="auto">${esc(bi(it.degree, lang))}</p>` : ''}
+      ${bi(it.school, lang) ? `<p class="cv-item-sub" dir="auto">${esc(bi(it.school, lang))}</p>` : ''}
+      ${bi(it.desc, lang) ? `<p class="cv-item-desc" dir="auto">${esc(bi(it.desc, lang))}</p>` : ''}
+    </div></div>`).join('');
+  return `<section class="cv-sec"><h2>${T[lang].education}</h2><div class="tl">${items}</div></section>`;
+}
+
+function headPhoto(lang) {
+  const p = state.person;
+  const name = esc(bi(p.name, lang));
+  const role = esc(bi(p.title, lang));
+  const contact = contactItems(lang);
+  const initial = (bi(p.name, lang) || p.name.ar || '•').trim().charAt(0);
+  const pic = p.photo
+    ? `<img class="cv-photo" src="${p.photo}" alt="">`
+    : `<div class="monogram" aria-hidden="true">${esc(initial)}</div>`;
+  return `<header class="cv-head">${pic}${name ? `<h1 class="cv-name" dir="auto">${name}</h1>` : ''}${role ? `<p class="cv-role" dir="auto">${role}</p>` : ''}${contact ? `<ul class="cv-contact">${contact}</ul>` : ''}</header>`;
+}
+
 function headHTML(lang) {
   const p = state.person;
   const name = esc(bi(p.name, lang)) || esc(p.name.ar || '');
@@ -436,6 +484,26 @@ function pageHTML(lang, opts = {}) {
   if (tpl === 'modern' && opts.cont) {
     return `<div class="${cls}" lang="${lang}" dir="${dir}"><div class="page-inner">
       <div class="cont-head">${esc(bi(state.person.name, lang))} — ${T[lang].summary ? '…' : ''}</div>${mainSections}</div></div>`;
+  }
+
+  if (tpl === 'sidebar' && !opts.cont) {
+    const nm = esc(bi(state.person.name, lang)), rl = esc(bi(state.person.title, lang));
+    const ci = contactItems(lang);
+    const aside = `<aside class="sb">
+      <div class="sb-name">${nm ? `<h1 dir="auto">${nm}</h1>` : ''}${rl ? `<p dir="auto">${rl}</p>` : ''}</div>
+      <div class="sb-body">${ci ? `<h3>${T[lang].contact}</h3><ul class="cv-contact">${ci}</ul>` : ''}${sideSections}</div>
+    </aside>`;
+    return `<div class="${cls}" lang="${lang}" dir="${dir}">${aside}<div class="page-inner">${mainSections}</div></div>`;
+  }
+
+  if (tpl === 'timeline') {
+    const tlSections = [secSummary(lang), tlExp(lang), tlEdu(lang), secSkills(lang), secLangs(lang), secProjects(lang)].join('');
+    return `<div class="${cls}" lang="${lang}" dir="${dir}"><div class="page-inner">${headHTML(lang)}${tlSections}</div></div>`;
+  }
+
+  if (tpl === 'photo') {
+    const phSections = [secSummary(lang), secExp(lang), secEdu(lang), secSkills(lang), secLangs(lang), secProjects(lang)].join('');
+    return `<div class="${cls}" lang="${lang}" dir="${dir}"><div class="page-inner">${headPhoto(lang)}${phSections}</div></div>`;
   }
 
   const single = [secSummary(lang), secExp(lang), secEdu(lang), secSkills(lang), secLangs(lang), secProjects(lang)].join('');
