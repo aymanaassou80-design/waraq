@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سكانير المستندات — ورق</title>
+<meta name="description" content="سكانير مستندات مجاني كيخدم داخل المتصفح: صوّر الورقة بالكاميرا، عدّل الحدود، وحمّل PDF نظيف. الصور ما كتخرجش من جهازك.">
+<meta name="theme-color" content="#0f766e">
+<link rel="canonical" href="https://waraq.web.app/scan/">
+<meta property="og:url" content="https://waraq.web.app/scan/">
+<meta property="og:image" content="https://waraq.web.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ورق">
+<meta property="og:locale" content="ar_MA">
+<meta property="og:title" content="سكانير المستندات — ورق">
+<meta property="og:description" content="صوّر الورقة، عدّل الحدود، وحمّل PDF. كلشي داخل المتصفح، بلا رفع.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="scan.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="header-top">
+      <a class="brand" href="/">
+        <img class="brand-logo" src="/mark.svg" alt="" width="34" height="34">
+        <span class="brand-name">ورق</span>
+      </a>
+    </div>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="/#tools">الأدوات</a>
+      <a href="/#how">كيفاش كيخدم</a>
+      <a href="/privacy/">الخصوصية</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>سكانير المستندات</h1>
+    <p class="lede">صوّر الورقة، عدّل الحدود، وحمّل PDF نظيف. كلشي كيتم داخل المتصفح: حتى صورة ما كتخرج من جهازك.</p>
+      <p class="promise">ملفاتك لا ترفع إلى أي خادم — كل شيء يعمل داخل متصفحك.</p>
+  </section>
+
+  <section class="section" aria-labelledby="t-capture">
+    <h2 class="section-title" id="t-capture">١. زيد الصفحات</h2>
+    <div class="card capture-card" id="card-capture">
+      <div class="capture-actions">
+        <button class="btn" id="btn-camera" type="button">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5h3l1.5-2.5h8l1.5 2.5h3v10h-17z"/><circle cx="12" cy="13.2" r="3.4"/></svg>
+          <span id="camera-label">صوّر بالكاميرا</span>
+        </button>
+        <button class="btn btn--ghost" id="btn-files" type="button">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 15.5l4.5-4 4 3.5 3-2.5 5.5 4.5"/><circle cx="8.5" cy="9.5" r="1.4"/></svg>
+          اختر صور من الجهاز
+        </button>
+      </div>
+      <input type="file" id="file-input" accept="image/*" multiple hidden>
+      <input type="file" id="file-input-capture" accept="image/*" capture="environment" hidden>
+      <p class="note" id="capture-note">الكاميرا كتخدم فـ Chrome و Safari. إلا رفضها المتصفح، غادي نفتح ليك اختيار الصور.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-pages">
+    <h2 class="section-title" id="t-pages">٢. الصفحات <span class="count" id="page-count">0</span></h2>
+    <div class="card" id="card-pages">
+      <p class="empty" id="empty-state">مازال ما كاين حتى صفحة. صوّر ولا اختر صورة باش تبدا.</p>
+      <ol class="pages" id="page-list" aria-live="polite"></ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-enhance">
+    <h2 class="section-title" id="t-enhance">٣. التحسين</h2>
+    <div class="card" id="card-enhance">
+      <div class="segmented" role="group" aria-label="نمط التحسين">
+        <button type="button" data-mode="color" class="seg is-on">ملوّن</button>
+        <button type="button" data-mode="gray" class="seg">رمادي</button>
+        <button type="button" data-mode="doc" class="seg">مستند</button>
+      </div>
+
+      <div class="slider-row">
+        <label for="range-brightness">السطوع</label>
+        <input type="range" id="range-brightness" min="-60" max="60" value="0" step="1">
+        <output id="out-brightness" for="range-brightness">0</output>
+      </div>
+      <div class="slider-row">
+        <label for="range-contrast">التباين</label>
+        <input type="range" id="range-contrast" min="-60" max="60" value="0" step="1">
+        <output id="out-contrast" for="range-contrast">0</output>
+      </div>
+
+      <div class="enhance-foot">
+        <p class="note">«مستند» كيخلي الورقة بيضا والحبر واضح، مزيان للطباعة والأرشيف.</p>
+        <button class="btn btn--ghost btn--sm" id="btn-reset" type="button">إعادة ضبط</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-export">
+    <h2 class="section-title" id="t-export">٤. التحميل</h2>
+    <div class="card" id="card-export">
+      <div class="export-row">
+        <button class="btn" id="btn-pdf" type="button" disabled>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l4 4v15H6z"/><path d="M14 2.5v4h4"/><path d="M12 11v6"/><path d="M9.6 14.6L12 17l2.4-2.4"/></svg>
+          حمّل PDF
+        </button>
+        <button class="btn btn--ghost" id="btn-zip" type="button" disabled>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M12 3.5v3M12 8v3M12 12.5v3"/><rect x="10.5" y="16" width="3" height="3" rx=".8"/></svg>
+          حمّل الصور
+        </button>
+      </div>
+      <p class="note">PDF بحجم A4، هوامش 10 ملم، جودة متوازنة باش الملف يبقى خفيف.</p>
+      <div class="progress" id="progress" hidden>
+        <div class="progress-bar"><span id="progress-fill"></span></div>
+        <p class="progress-text" id="progress-text">كنوجد…</p>
+      </div>
+      <p class="done" id="done" hidden></p>
+    </div>
+  </section>
+
+  <p class="note privacy-note">ما كاين حتى رفع ولا خادم: الصور كتتعالج فالهاتف ديالك، ومنين كتسد الصفحة كتمسح.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">ورق</p>
+      <p class="footer-line">أدوات مجانية تعمل داخل المتصفح. لا تسجيل، لا إعلانات، لا تتبع.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="/privacy/">الخصوصية</a></li>
+      <li><a href="/contact/">اتصل بنا</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 ورق</p>
+  </div>
+</footer>
+
+<!-- ===== الكاميرا ===== -->
+<div class="overlay" id="cam-overlay" hidden>
+  <div class="overlay-head">
+    <button class="icon-btn" id="cam-close" type="button" aria-label="سد الكاميرا">✕</button>
+    <span class="overlay-title">الكاميرا</span>
+    <span class="pill" id="cam-count">0</span>
+  </div>
+  <div class="cam-stage">
+    <div class="cam-frame">
+      <video id="cam-video" playsinline autoplay muted></video>
+      <div class="cam-guide" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="overlay-foot">
+    <p class="cam-hint" id="cam-hint">صوّر الورقة كاملة، الضو من الفوق، والورقة على خلفية غامقة إلا قدرت.</p>
+    <div class="cam-buttons">
+      <button class="shutter" id="cam-shutter" type="button" aria-label="صوّر">
+        <span></span>
+      </button>
+      <button class="btn btn--ghost btn--sm" id="cam-switch" type="button">بدّل الكاميرا</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== محرر الحدود ===== -->
+<div class="overlay editor" id="crop-overlay" hidden>
+  <div class="overlay-head">
+    <button class="icon-btn" id="crop-cancel" type="button" aria-label="إلغاء">✕</button>
+    <span class="overlay-title">عدّل الحدود</span>
+    <button class="text-btn" id="crop-apply" type="button">تم</button>
+  </div>
+  <div class="crop-stage" id="crop-stage">
+    <canvas id="crop-canvas"></canvas>
+    <div class="handles" id="crop-handles">
+      <button class="handle" data-i="0" type="button" aria-label="الزاوية العلوية اليسرى"></button>
+      <button class="handle" data-i="1" type="button" aria-label="الزاوية العلوية اليمنى"></button>
+      <button class="handle" data-i="2" type="button" aria-label="الزاوية السفلية اليمنى"></button>
+      <button class="handle" data-i="3" type="button" aria-label="الزاوية السفلية اليسرى"></button>
+    </div>
+  </div>
+  <div class="overlay-foot">
+    <p class="cam-hint" id="crop-hint">جرّ الأركان الأربعة على زوايا الورقة. التصحيح غادي يتدار تلقائياً.</p>
+    <div class="cam-buttons">
+      <button class="btn btn--ghost btn--sm" id="crop-auto" type="button">كشف تلقائي</button>
+      <button class="btn btn--ghost btn--sm" id="crop-rotate" type="button">دوّر 90°</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="scan.js"></script>
+</body>
+</html>

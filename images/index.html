@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ضغط الصور وتصغيرها | ورق</title>
+<meta name="description" content="اضغط صورك وصغّرها قبل ما تصيفطها: جودة، أقصى مقاس، ولا حجم أقصى بالكيلوبايت. تحويل بين JPG وPNG وWebP، وتحميل الكل في ملف ZIP. كولشي كيدوز داخل المتصفح، بلا رفع.">
+<meta name="theme-color" content="#0f766e">
+<link rel="canonical" href="https://waraq.web.app/images/">
+<meta property="og:url" content="https://waraq.web.app/images/">
+<meta property="og:image" content="https://waraq.web.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="images.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="header-top">
+      <a class="brand" href="/">
+        <img class="brand-logo" src="/mark.svg" alt="" width="34" height="34">
+        <span class="brand-name">ورق</span>
+      </a>
+    </div>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="/#tools">الأدوات</a>
+      <a href="/#how">كيفاش كيخدم</a>
+      <a href="/privacy/">الخصوصية</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="crumb">ضغط الصور</p>
+    <h1>صغّر صورك قبل ما تصيفطها</h1>
+    <p class="lede">حط الصور، اختار الهدف (جودة، مقاس، ولا حجم بالكيلوبايت)، وشوف الفرق قبل وبعد. كل شي كيتم داخل المتصفح: حتى صورة ما كتتصيفط لأي خادم.</p>
+      <p class="promise">ملفاتك لا ترفع إلى أي خادم — كل شيء يعمل داخل متصفحك.</p>
+  </section>
+
+  <section class="card" id="drop-card">
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="اختار الصور ولا دير السحب هنا">
+      <svg class="drop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4-4 4"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>
+      <p class="drop-title">دير السحب هنا ولا اختار الصور</p>
+      <p class="drop-sub">JPG · PNG · WebP · HEIC (إلا كان المتصفح كيدعمها) — تقدر تختار بزاف فمرة وحدة</p>
+      <span class="btn drop-btn">اختار الصور</span>
+      <input type="file" id="file" accept="image/*,.heic,.heif" multiple hidden>
+    </div>
+    <p class="note privacy-note">ما كاين لا رفع ولا خادم: الصور كتبقى فالهاتف ولا فالحاسوب ديالك.</p>
+  </section>
+
+  <section class="card" id="settings" hidden>
+    <h2 class="card-title">الهدف</h2>
+
+    <div class="seg" role="group" aria-label="نوع الهدف" id="mode-seg">
+      <button type="button" data-mode="quality" class="on">جودة</button>
+      <button type="button" data-mode="dim">أقصى مقاس</button>
+      <button type="button" data-mode="size">حجم أقصى</button>
+    </div>
+
+    <div class="mode-panel" data-panel="quality">
+      <div class="row">
+        <label for="quality">الجودة</label>
+        <output id="quality-out" for="quality">80</output>
+      </div>
+      <input type="range" id="quality" min="30" max="95" step="5" value="80">
+      <div class="scale"><span>أصغر</span><span>أوضح</span></div>
+    </div>
+
+    <div class="mode-panel" data-panel="dim" hidden>
+      <div class="row">
+        <label for="maxdim">أقصى عرض/طول (بيكسل)</label>
+        <output id="maxdim-out" for="maxdim">1920</output>
+      </div>
+      <input type="range" id="maxdim" min="640" max="4096" step="64" value="1920">
+      <div class="scale"><span>640</span><span>4096</span></div>
+      <p class="note">الصورة كتصغّر بلا ما تتشوه، والأبعاد كتتحسب بالنسبة.</p>
+    </div>
+
+    <div class="mode-panel" data-panel="size" hidden>
+      <div class="row">
+        <label for="targetkb">الحجم الأقصى (KB)</label>
+        <output id="targetkb-out" for="targetkb">200</output>
+      </div>
+      <input type="range" id="targetkb" min="20" max="2000" step="10" value="200">
+      <div class="scale"><span dir="ltr">20 KB</span><span dir="ltr">2000 KB</span></div>
+      <p class="note">كنقلبو على أقل جودة كتخلي الصورة تحت هاد الحجم، ونقولو ليك شنو لقينا.</p>
+    </div>
+
+    <div class="field">
+      <label for="format">صيغة الخروج</label>
+      <select id="format">
+        <option value="same" selected>بحال الأصل</option>
+        <option value="image/jpeg">JPG</option>
+        <option value="image/png">PNG</option>
+        <option value="image/webp">WebP</option>
+      </select>
+    </div>
+
+    <div class="field bg-field" id="bg-field" hidden>
+      <label class="check">
+        <input type="checkbox" id="bg-on">
+        <span>خلفية شفافة (PNG)</span>
+      </label>
+      <div id="bg-controls" hidden>
+        <div class="row">
+          <label for="bg-tol">تسامح اللون</label>
+          <output id="bg-tol-out" for="bg-tol">18</output>
+        </div>
+        <input type="range" id="bg-tol" min="4" max="60" step="2" value="18">
+        <p class="note">كيحيد الخلفية الموحّدة لي كتلمس الحواف (خلفية بيضاء، لوجو، سكرينشوت). ماشي قصّ للشخص من الصورة.</p>
+      </div>
+    </div>
+
+    <p class="note" id="nochange-note">الصورة لي ما خاصهاش تبديل كتعاود تخرج بحالها، بلا ما نعاودو نضغطوها.</p>
+  </section>
+
+  <section id="queue" hidden>
+    <div class="queue-bar">
+      <p class="queue-status" id="status" aria-live="polite"></p>
+      <div class="queue-actions">
+        <button type="button" class="btn btn--ghost" id="btn-zip">تحميل الكل (ZIP)</button>
+        <button type="button" class="link" id="btn-clear">مسح الكل</button>
+      </div>
+    </div>
+    <div id="list" class="list"></div>
+  </section>
+
+  <section class="section">
+    <h2>كيفاش كيخدم</h2>
+    <ol class="steps">
+      <li class="step"><span class="step-num" aria-hidden="true">1</span><div class="step-body"><h3>حط الصور</h3><p>اختر الصور من الهاتف ولا الحاسوب، ولا دير السحب.</p></div></li>
+      <li class="step"><span class="step-num" aria-hidden="true">2</span><div class="step-body"><h3>اختار الهدف</h3><p>جودة، أقصى مقاس، ولا حجم أقصى بالكيلوبايت بحال «أقل من 200 KB».</p></div></li>
+      <li class="step"><span class="step-num" aria-hidden="true">3</span><div class="step-body"><h3>قارن وحمّل</h3><p>شوف الحجم قبل وبعد، وحمّل وحدة وحدة ولا الكل فـZIP.</p></div></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">ورق</p>
+      <p class="footer-line">أدوات مجانية تعمل داخل المتصفح. لا تسجيل، لا إعلانات، لا تتبع.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="/privacy/">الخصوصية</a></li>
+      <li><a href="/contact/">اتصل بنا</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 ورق</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="zip.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

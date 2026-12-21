@@ -1,0 +1,236 @@
+/* ورق — مولّد رسالة التحفيز. واجهة التطبيق + ورقة الرسالة + الاستجابة.
+   الطباعة في print.css. الخط: Amiri محلي (fonts.css). */
+
+:root{
+  --ink:#16232a; --muted:#5d6f78; --line:#dfe3e2;
+  --brand:#0f766e; --brand-ink:#0b5a54; --brand-soft:#e6f4f2;
+  --accent:#c08a3e; --danger:#a8342a;
+  --r:14px; --shadow:0 1px 2px rgba(22,35,42,.06),0 8px 24px rgba(22,35,42,.06);
+  --font-serif:"Amiri","Times New Roman",serif;
+
+  /* واجهة الموقع فقط: نفس رموز الصفحة الرئيسية (ورق). الورقة لا تستخدم هذه. */
+  --ui-bg:#f4f7f6; --ui-card:#fff; --ui-ink:#0f1f1c; --ui-muted:#5d6f6b;
+  --ui-line:#e2e9e7; --ui-soft:#eef2f1;
+  --ui-brand:#0f766e; --ui-brand-ink:#0b5a54; --ui-brand-soft:#e6f4f2;
+  --ui-r:16px; --ui-shadow:0 1px 2px rgba(15,31,28,.06),0 8px 24px rgba(15,31,28,.06);
+  --font-ui:"Segoe UI",Tahoma,"Noto Naskh Arabic","Geeza Pro",system-ui,-apple-system,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font-ui); background:var(--ui-bg); color:var(--ui-ink);
+  font-size:16px; line-height:1.7; -webkit-text-size-adjust:100%;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand)}
+
+/* ---------- شريط التطبيق: نفس ترويسة الصفحة الرئيسية ---------- */
+.bar{background:var(--ui-card);color:var(--ui-ink);border-bottom:1px solid var(--ui-line);position:sticky;top:0;z-index:30}
+.bar-in{max-width:1500px;margin:0 auto;padding:0 16px;height:60px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ui-ink);text-decoration:none;font-weight:700}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;background:var(--ui-brand);color:#fff;
+  display:grid;place-items:center;font-size:18px;font-weight:700;line-height:1;flex:none
+}
+.brand-name{font-size:18px;font-weight:700}
+.crumb{font-size:13px;color:var(--ui-muted);padding-inline-start:12px;border-inline-start:1px solid var(--ui-line)}
+.bar-in .btn-primary{margin-inline-start:auto}
+
+.btn{
+  display:inline-flex;align-items:center;gap:7px;border:1px solid transparent;border-radius:10px;
+  padding:9px 14px;font-size:14px;font-weight:600;background:#fff;color:var(--ink);transition:.15s
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--ui-brand);color:#fff;border-radius:12px;height:38px;padding:0 16px;font-size:14px;font-weight:700}
+.btn-primary:hover{background:var(--ui-brand-ink);color:#fff}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--muted);font-weight:500}
+.btn-ghost:hover{border-color:#c3cbc9;color:var(--ink)}
+.btn-ghost.danger:hover{border-color:#e0b6b1;color:var(--danger);background:#fdf3f2}
+
+/* ---------- صف الإعدادات ---------- */
+.settings{background:var(--ui-card);border-bottom:1px solid var(--ui-line)}
+.settings-in{
+  max-width:1500px;margin:0 auto;padding:9px 16px;display:flex;flex-wrap:wrap;
+  align-items:center;gap:10px 22px
+}
+.seg{display:flex;align-items:center;gap:8px;min-width:0}
+.seg-label{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.seg-items{display:inline-flex;background:var(--ui-soft);border-radius:10px;padding:3px;gap:2px}
+.seg-items button{
+  border:0;background:transparent;border-radius:8px;padding:5px 11px;font-size:13px;
+  color:var(--muted);font-weight:500;white-space:nowrap
+}
+.seg-items button.on{background:#fff;color:var(--brand-ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.seg-items.small button{padding:4px 10px;font-size:12.5px}
+.save-state{margin-inline-start:auto;font-size:12px;color:var(--muted)}
+.save-state.saved{color:var(--brand)}
+
+/* ---------- تبويبات الجوال ---------- */
+.tabs{display:none}
+
+/* ---------- تذييل الصفحة ---------- */
+.site-footer{margin-top:8px;padding:8px 0 40px;color:var(--ui-muted);font-size:13px}
+.foot-in{max-width:1500px;margin:0 auto;padding:0 16px}
+.footer-note{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--ui-line);line-height:1.7}
+
+/* ---------- التخطيط ---------- */
+.wrap{
+  max-width:1500px;margin:0 auto;padding:16px;
+  display:grid;grid-template-columns:minmax(340px,430px) 1fr;gap:16px;align-items:start
+}
+.panel{background:var(--ui-card);border:1px solid var(--ui-line);border-radius:var(--ui-r);box-shadow:var(--ui-shadow)}
+.form-panel{padding:16px 16px 20px;max-height:calc(100vh - 166px);overflow:auto;position:sticky;top:108px}
+.preview-panel{padding:14px;background:var(--ui-soft);box-shadow:none}
+
+/* ---------- الاستمارة ---------- */
+.edit-lang{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.edit-lang-label{font-size:12.5px;color:var(--muted)}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 14px;line-height:1.55}
+.form-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+
+.fs{margin:0 0 18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.fs>summary{
+  list-style:none;cursor:pointer;padding:11px 13px;display:flex;align-items:center;gap:9px;
+  background:#fbfbf9;font-weight:600;font-size:14.5px;border-bottom:1px solid transparent
+}
+.fs[open]>summary{border-bottom-color:var(--line)}
+.fs>summary::-webkit-details-marker{display:none}
+.fs>summary::after{content:"⌄";margin-inline-start:auto;color:var(--muted);font-size:16px;transition:.2s}
+.fs[open]>summary::after{transform:rotate(180deg)}
+.fs-num{
+  width:22px;height:22px;border-radius:7px;background:var(--brand-soft);color:var(--brand-ink);
+  font-size:12px;font-weight:700;display:grid;place-items:center;flex:none
+}
+.fs-body{padding:13px}
+.grid{display:grid;gap:11px;grid-template-columns:1fr 1fr}
+.grid.one{grid-template-columns:1fr}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f.full{grid-column:1/-1}
+.f label{font-size:12.5px;color:var(--muted);font-weight:500}
+.f input[type=text],.f input[type=email],.f input[type=tel],.f input[type=date],.f textarea,.f select{
+  width:100%;border:1px solid #d7dcda;border-radius:9px;padding:8px 10px;background:#fff;
+  font-size:14px;transition:.15s;min-width:0
+}
+.f textarea{resize:vertical;min-height:70px;line-height:1.6}
+.f input:focus,.f textarea:focus,.f select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,93,82,.13)}
+.f input::placeholder,.f textarea::placeholder{color:#a9b3b1}
+.f .sub{font-size:11.5px;color:#8a9694;line-height:1.5}
+.f[hidden]{display:none}
+
+/* ---------- المعاينة ---------- */
+.preview-bar{display:flex;align-items:center;gap:10px;padding:0 2px 10px;font-size:12.5px;color:var(--muted)}
+.preview-count{font-weight:600;color:var(--brand-ink)}
+.pv-tools{margin-inline-start:auto;display:flex;gap:12px}
+.linkish{
+  border:0;background:transparent;padding:0;font-size:12.5px;font-weight:600;
+  color:var(--brand-ink);text-decoration:underline;text-underline-offset:3px
+}
+.linkish:hover{color:var(--brand)}
+.edited-bar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;
+  background:#fff8e8;border:1px solid #f0dfba;border-radius:10px;padding:7px 11px;font-size:12.5px;color:#7a5a1d
+}
+.edited-bar[hidden]{display:none}
+.edited-bar .linkish{color:#7a5a1d}
+.warn-chip{
+  display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;background:#fff8e8;
+  border:1px solid #f0dfba;border-radius:999px;padding:4px 10px;font-size:12px;color:#7a5a1d
+}
+.warn-chip[hidden]{display:none}
+.pages-viewport{display:flex;justify-content:center;overflow:auto}
+.pages{display:flex;flex-direction:column;align-items:center;gap:14px;transform-origin:top center}
+.print-hint{font-size:12px;color:var(--muted);text-align:center;margin:10px 0 0}
+
+/* ---------- ورقة A4 ---------- */
+.page{
+  width:210mm;min-height:297mm;background:#fff;position:relative;
+  box-shadow:0 2px 6px rgba(0,0,0,.12),0 10px 30px rgba(0,0,0,.08);
+  flex:none;display:flex;flex-direction:column
+}
+
+/* ================= الرسالة ================= */
+.sheet{
+  flex:1;padding:20mm 20mm 18mm;font-family:var(--font-serif);
+  font-size:12pt;line-height:1.85;color:#16232a;outline:none
+}
+.sheet:focus-visible{box-shadow:inset 0 0 0 2px var(--brand-soft)}
+.sheet[lang="fr"],.sheet[lang="en"]{font-size:11.5pt;line-height:1.65}
+.sheet[lang="ar"] .l-sender,.sheet[lang="ar"] .l-recip{line-height:1.7}
+
+.l-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12mm;margin-bottom:10mm}
+.l-sender{display:flex;flex-direction:column;gap:1pt;font-size:10.5pt;line-height:1.6;min-width:0}
+.l-sender b{font-size:13.5pt;font-weight:700;margin-bottom:2pt;line-height:1.3}
+.l-date{font-size:10.5pt;white-space:nowrap;padding-top:3mm;flex:none}
+
+/* المرسل إليه والتوقيع على اليمين فالعربية والفرنسية بجوج (العرف المغربي/الفرنسي) */
+.l-recip{display:flex;flex-direction:column;gap:1pt;font-size:10.5pt;line-height:1.6;margin-bottom:8mm;text-align:right}
+.l-objet{margin:0 0 7mm;font-weight:700;font-size:11.5pt}
+.sheet[lang="fr"] .l-objet,.sheet[lang="en"] .l-objet{font-size:11pt}
+.l-greet{margin:0 0 4mm}
+.l-p{margin:0 0 3.6mm;text-align:justify;text-align-last:start;text-justify:inter-word}
+.sheet[lang="fr"] .l-p,.sheet[lang="en"] .l-p{text-align:justify}
+.l-close{margin-top:8mm;text-align:right}
+.l-closing{margin:0}
+.l-sign{margin:10mm 0 0;font-weight:700}
+
+/* قيمة ناقصة: تظهر بين قوسين، وما كنخترعوش حاجة */
+.ph{
+  background:#fff6da;border-bottom:1px dashed #d3a445;color:#7d5400;
+  padding:0 2px;border-radius:2px;white-space:nowrap
+}
+
+.toast{
+  position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;
+  background:#16232a;color:#fff;padding:9px 16px;border-radius:999px;font-size:13.5px;
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s;z-index:50
+}
+.toast.show{opacity:1;transform:none}
+
+/* ================= استجابة الشاشة ================= */
+@media (max-width:1080px){
+  .crumb{display:none}
+}
+@media (max-width:980px){
+  .wrap{grid-template-columns:1fr;padding:10px;gap:10px}
+  .form-panel{position:static;max-height:none;padding:13px}
+  .tabs{
+    display:flex;gap:6px;background:var(--ui-card);border-bottom:1px solid var(--ui-line);
+    padding:8px 12px;position:sticky;top:60px;z-index:20
+  }
+  .tab{
+    flex:1;border:0;background:var(--ui-soft);color:var(--ui-muted);border-radius:10px;padding:8px;
+    font-size:14px;font-weight:600
+  }
+  .tab.on{background:var(--brand);color:#fff}
+  body[data-tab="form"] .preview-panel{display:none}
+  body[data-tab="preview"] .form-panel{display:none}
+  .preview-panel{padding:8px}
+  .settings-in{padding:8px 12px;gap:8px 14px}
+  .save-state{display:none}
+  .bar-in{padding:9px 12px}
+}
+@media (max-width:420px){
+  .seg-label{font-size:11.5px}
+  .seg-items button{padding:5px 9px;font-size:12.5px}
+  .grid{grid-template-columns:1fr}
+  .btn{padding:8px 11px;font-size:13px}
+  .preview-bar{flex-wrap:wrap;gap:6px}
+  .pv-tools{gap:10px}
+}
+
+/* أرقام لاتينية وسط نص عربي: عزل باش ما تنقلبش (06 12 34 56 78) */
+.num{direction:ltr;unicode-bidi:isolate}
+.f .seg-items{align-self:flex-start;width:max-content}
+
+/* الورقة 210mm أوسع من الشاشة: بلا هاد السطر، grid كيوسّع الصفحة كلها وكتخرج لبرّا */
+.wrap>*{min-width:0}
+.pages-viewport{min-width:0;max-width:100%}
+
+/* شعار ورق */
+.brand-logo{width:34px;height:34px;display:block;flex:0 0 auto}
+.promise{
+  display:inline-flex;align-items:center;gap:6px;margin:8px 16px 0;
+  font-size:14px;font-weight:600;color:var(--brand-ink);
+  background:var(--brand-soft);padding:8px 12px;border-radius:12px;line-height:1.6
+}

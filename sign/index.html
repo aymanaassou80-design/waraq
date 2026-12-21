@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>وقّع ملف PDF في المتصفح | ورق</title>
+<meta name="description" content="حط توقيعك على أي صفحة من ملف PDF: ارسمه بإصبعك، اكتبه بخط مزخرف، ولا حمّل صورة توقيعك. الملف ما كيخرجش من جهازك.">
+<meta name="theme-color" content="#0f766e">
+<link rel="canonical" href="https://waraq.web.app/sign/">
+<meta property="og:url" content="https://waraq.web.app/sign/">
+<meta property="og:image" content="https://waraq.web.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="sign.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="header-top">
+      <a class="brand" href="/">
+        <img class="brand-logo" src="/mark.svg" alt="" width="34" height="34">
+        <span class="brand-name">ورق</span>
+      </a>
+    </div>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="/#tools">الأدوات</a>
+      <a href="/#how">كيفاش كيخدم</a>
+      <a href="/privacy/">الخصوصية</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero tool-hero">
+    <h1>وقّع ملف PDF</h1>
+    <p class="lede">حط توقيعك على أي صفحة، بدقّة، وبلا ما يخرج الملف من جهازك.</p>
+    <p class="privacy-note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>
+      الملف كيتقرا ويتعدّل داخل المتصفح فقط. ما كيتصيفطش لأي خادم.
+    </p>
+      <p class="promise">ملفاتك لا ترفع إلى أي خادم — كل شيء يعمل داخل متصفحك.</p>
+  </section>
+
+  <!-- 1. اختيار الملف -->
+  <section class="card" id="load-card">
+    <div class="drop" id="drop">
+      <svg class="drop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V15"/></svg>
+      <p class="drop-title">اختار ملف PDF ولا ديرو هنا</p>
+      <p class="hint">حتى 120 ميغا، الملف كيبقى عندك</p>
+      <label class="btn" for="file">اختار PDF</label>
+      <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+    </div>
+    <p class="err" id="load-err" role="alert" hidden></p>
+  </section>
+
+    <!-- التوقيع المحفوظ -->
+    <div class="saved" id="saved" hidden>
+      <img id="saved-img" alt="التوقيع المحفوظ فهاد الجهاز">
+      <div class="saved-body">
+        <p class="saved-title">عندك توقيع محفوظ فهاد الجهاز</p>
+        <div class="saved-actions">
+          <button class="btn btn--sm" id="saved-use" type="button">استعملو</button>
+          <button class="btn btn--sm btn--ghost" id="saved-del" type="button">امسحو</button>
+        </div>
+      </div>
+    </div>
+
+
+  <!-- 2. مساحة العمل -->
+  <section id="work" hidden>
+
+    <div class="stage-card">
+      <div class="stage-bar">
+        <button class="icon-btn" id="prev" type="button" aria-label="الصفحة اللي قبل">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="page-pos">
+          <span>صفحة</span>
+          <input id="pageno" type="number" min="1" value="1" inputmode="numeric" aria-label="رقم الصفحة">
+          <span>من <b id="pagecount">0</b></span>
+        </div>
+        <button class="icon-btn" id="next" type="button" aria-label="الصفحة اللي بعد">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="stage" id="stage">
+        <div class="page-holder" id="page-holder">
+          <canvas id="page"></canvas>
+          <div class="overlay" id="overlay" aria-label="التوقيعات فهاد الصفحة"></div>
+          <div class="page-loading" id="page-loading" hidden>كنحمّل الصفحة…</div>
+        </div>
+      </div>
+      <p class="stage-hint" id="stage-hint">اختار التوقيع من تحت، من بعد حطّه فالصفحة.</p>
+    </div>
+
+    <!-- لوحة إنشاء التوقيع -->
+    <div class="card panel">
+      <div class="panel-head">
+        <h2>التوقيع</h2>
+        <button class="link-btn" id="sig-reset" type="button" hidden>بدّل التوقيع</button>
+      </div>
+
+      <div id="sig-maker">
+        <div class="tabs" role="tablist" aria-label="طريقة التوقيع">
+          <button class="tab on" role="tab" aria-selected="true" data-tab="draw" type="button">ارسم</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="type" type="button">اكتب</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="upload" type="button">صورة</button>
+        </div>
+
+        <!-- رسم -->
+        <div class="tab-body" id="tab-draw">
+          <div class="draw-wrap">
+            <canvas id="draw" aria-label="لوحة رسم التوقيع"></canvas>
+            <span class="draw-guide" aria-hidden="true">وقّع هنا</span>
+          </div>
+          <div class="row">
+            <label class="field field--inline">
+              <span>سمك الخط</span>
+              <input id="pen" type="range" min="1.5" max="6" step="0.5" value="3">
+            </label>
+            <button class="chip" id="draw-clear" type="button">امسح</button>
+          </div>
+        </div>
+
+        <!-- كتابة -->
+        <div class="tab-body" id="tab-type" hidden>
+          <label class="field">
+            <span>الاسم</span>
+            <input id="type-text" type="text" placeholder="مثال: Aymane Aassou" autocomplete="off" dir="ltr">
+          </label>
+          <div class="field">
+            <span>الخط</span>
+            <div class="fonts" id="fonts">
+              <button class="font-chip on" data-font="script" type="button">مزخرف</button>
+              <button class="font-chip" data-font="vibes" type="button">كلاسيكي</button>
+              <button class="font-chip" data-font="arabic" type="button">عربي</button>
+            </div>
+          </div>
+          <div class="type-preview" id="type-preview" dir="ltr"></div>
+        </div>
+
+        <!-- صورة -->
+        <div class="tab-body" id="tab-upload" hidden>
+          <label class="btn btn--ghost" for="photo">اختار صورة التوقيع</label>
+          <input type="file" id="photo" accept="image/*" hidden>
+          <p class="hint">صوّر التوقيع على ورق أبيض، والضوء يكون قدّامك. كنحيّدو الخلفية بوحدنا.</p>
+          <div class="photo-out" id="photo-out" hidden>
+            <div class="photo-check">
+              <span class="checker"><img id="photo-img" alt="التوقيع بعد ما تحيّدت الخلفية"></span>
+              <label class="field field--inline">
+                <span>قوة الحيّد</span>
+                <input id="bg-cut" type="range" min="30" max="85" step="1" value="58">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- خيارات -->
+        <div class="opts">
+          <label class="check">
+            <input type="checkbox" id="opt-line">
+            <span>زيد سطر «وقّعو» تحت التوقيع</span>
+          </label>
+          <label class="field field--sub" id="line-name-field" hidden>
+            <span>الاسم فالسطر</span>
+            <input id="line-name" type="text" placeholder="Aymane Aassou" autocomplete="off">
+          </label>
+          <label class="check">
+            <input type="checkbox" id="opt-date" checked>
+            <span>زيد التاريخ</span>
+          </label>
+        </div>
+
+        <div class="preview" id="preview-wrap" hidden>
+          <p class="preview-label">هاك التوقيع:</p>
+          <div class="preview-box"><img id="preview-img" alt="معاينة التوقيع"></div>
+        </div>
+
+        <div class="maker-actions">
+          <button class="btn" id="place" type="button" disabled>حطّه فالصفحة</button>
+          <button class="btn btn--ghost" id="place-all" type="button" disabled>حطّه فكل الصفحات</button>
+        </div>
+        <p class="hint" id="maker-hint">من بعد ما تحضّر التوقيع، غادي يتحفظ فهاد الجهاز باش ما تعاودش من الأول.</p>
+      </div>
+    </div>
+
+    <!-- حفظ -->
+    <div class="save-bar">
+    <div class="sel-bar" id="sel-bar" hidden>
+        <span class="sel-label">التوقيع مختار</span>
+        <div class="sel-actions">
+          <button class="chip" id="sel-pages" type="button">طبّق على صفحات</button>
+          <button class="chip" id="sel-center" type="button">وسّط</button>
+          <button class="chip chip--danger" id="sel-del" type="button">حيّد</button>
+        </div>
+      </div>
+
+      <button class="btn btn--wide" id="save" type="button" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 18v1.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V18"/></svg>
+        حمّل الـPDF الموقّع
+      </button>
+      <p class="save-note" id="save-note">بلا توقيع حتى دابا.</p>
+    </div>
+
+    <p class="legal">
+      التوقيع المرسوم ولا المكتوب على ملف PDF ماشي توقيع إلكتروني مصدّق قانونياً. هو توقيع بصري، صالح للاستعمال العادي،
+      ولكن ما كيحملش شهادة رقمية كتثبت الهوية بحال اللي كتديرها منصات التوقيع المعتمدة.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">ورق</p>
+      <p class="footer-line">أدوات مجانية تعمل داخل المتصفح. لا تسجيل، لا إعلانات، لا تتبع.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="/privacy/">الخصوصية</a></li>
+      <li><a href="/contact/">اتصل بنا</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 ورق</p>
+  </div>
+</footer>
+
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

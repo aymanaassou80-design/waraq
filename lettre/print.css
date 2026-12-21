@@ -1,0 +1,42 @@
+/* ورق — مولّد رسالة التحفيز: ورقة الطباعة.
+   التصدير PDF كيدار بمحرّك المتصفح (Ctrl/⌘+P ← Save as PDF)،
+   باش يبقى تشكيل العربية ووصل الحروف سليمين. ما كاينش مكتبة كترسم النص. */
+
+@page{size:A4;margin:0}
+
+@media print{
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
+  /* كل واجهة الموقع كتختفي، كتبقى الورقة بوحدها */
+  .bar,.settings,.tabs,.form-panel,.preview-bar,.edited-bar,.warn-chip,.print-hint,
+  .toast,.save-state,.site-footer{display:none!important}
+  .wrap{display:block;max-width:none;margin:0;padding:0}
+  .preview-panel{
+    border:0!important;box-shadow:none!important;background:#fff!important;
+    padding:0!important;border-radius:0;display:block!important
+  }
+  .pages-viewport{display:block;overflow:visible;padding:0}
+  #pages{zoom:1!important;display:block;gap:0}
+
+  .page{
+    width:210mm;min-height:0;box-shadow:none!important;margin:0!important;
+    break-after:page;page-break-after:always
+  }
+  .page:last-child{break-after:auto;page-break-after:auto}
+
+  /* الورقة كتتمدد بحرية: إلا طالت الرسالة، الصفحة الثانية كتكمل بلا قطع */
+  .sheet{padding:20mm 20mm 16mm;font-size:12pt;line-height:1.85}
+  .sheet[lang="fr"],.sheet[lang="en"]{font-size:11.5pt;line-height:1.65}
+  .l-p,.l-objet,.l-close,.l-head,.l-recip{break-inside:avoid;page-break-inside:avoid}
+
+  /* القيم الناقصة كتبان بالحروف بين قوسين، بلا خلفية فورقة مطبوعة */
+  .ph{background:transparent!important;color:#16232a!important;border-bottom:0!important;padding:0!important}
+
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
+
+/* وضع المعاينة فقط (بلا واجهة) — كيتستعمل فالتجارب الآلية */
+body.preview-only .bar,body.preview-only .settings,body.preview-only .tabs,
+body.preview-only .form-panel,body.preview-only .preview-bar,
+body.preview-only .edited-bar,body.preview-only .print-hint{display:none}
+body.preview-only .wrap{display:block;padding:0}
+body.preview-only .preview-panel{display:block!important;background:#fff;border:0;box-shadow:none;padding:0}
