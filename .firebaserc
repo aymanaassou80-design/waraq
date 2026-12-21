@@ -1,6 +1,17 @@
 {
-  "projects": { "default": "focusly-web" },
+  "projects": {
+    "default": "focusly-web"
+  },
   "targets": {
-    "focusly-web": { "hosting": { "hasibat": ["hasibat"] } }
+    "focusly-web": {
+      "hosting": {
+        "hasibat": [
+          "hasibat"
+        ],
+        "waraq": [
+          "waraq"
+        ]
+      }
+    }
   }
 }

@@ -23,6 +23,30 @@
           ]
         }
       ]
+    },
+    {
+      "target": "waraq",
+      "public": ".",
+      "ignore": [
+        "firebase.json",
+        ".firebaserc",
+        "**/.*",
+        ".git/**",
+        "**/node_modules/**",
+        "README.md",
+        "screenshot.png"
+      ],
+      "headers": [
+        {
+          "source": "**/*.@(js|css|png|svg)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
