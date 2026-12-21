@@ -15,9 +15,12 @@ Free Arabic tools that run in the browser. No signup, no ads, no tracking.
 
 ```
 index.html        صفحة الأدوات (الفهرس)
-assets/           تنسيقات الصفحة الرئيسية
+privacy/          سياسة الخصوصية
+contact/          الاتصال
+assets/           التنسيقات المشتركة (نظام تصميم واحد)
 cv/               مولّد السيرة الذاتية
 pdf/              أدوات PDF (يُبنى في مسار منفصل)
+favicon.svg · icon-*.png · apple-touch-icon.png · og.png · site.webmanifest
 ```
 
 كل أداة صفحة مستقلة داخل المجلد الخاص بها، وتُضاف أداة جديدة بإضافة مجلدها وبطاقة واحدة في `index.html`.
