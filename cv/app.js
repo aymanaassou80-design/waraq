@@ -4,6 +4,7 @@
 'use strict';
 
 const KEY = 'hasibat_cv_v1';
+const TEMPLATES = ['classic','modern','minimal','timeline','sidebar','photo','band','executive','swiss','bento'];
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
@@ -85,19 +86,46 @@ function load() {
     const raw = localStorage.getItem(KEY);
     if (!raw) return blankState();
     const s = JSON.parse(raw);
-    return merge(blankState(), s);
+    return sanitize(merge(blankState(), s));
   } catch (e) { return blankState(); }
 }
 
+/* الحالة المحفوظة قد تكون من نسخة أقدم أو ناقصة: نُصلحها بدل أن نتعطّل */
+function sanitize(st) {
+  const list = v => (Array.isArray(v) ? v : []);
+  const objs = (v, kind) => list(v).filter(o => o && typeof o === 'object' && !Array.isArray(o))
+    .map(o => merge(newEntry(kind), o));
+  st.skills = list(st.skills).filter(x => typeof x === 'string').map(x => x.trim()).filter(Boolean);
+  st.experience = objs(st.experience, 'experience');
+  st.education = objs(st.education, 'education');
+  st.languages = objs(st.languages, 'languages');
+  st.projects = objs(st.projects, 'projects');
+  st.person.links = list(st.person.links).filter(o => o && typeof o === 'object').map(o => ({
+    label: typeof o.label === 'string' ? o.label : '',
+    url: typeof o.url === 'string' ? o.url : ''
+  }));
+  if (typeof st.person.photo !== 'string') st.person.photo = '';
+  if (!['ar', 'fr', 'en'].includes(st.output)) st.output = 'ar';
+  if (!['ar', 'intl'].includes(st.edit)) st.edit = 'ar';
+  if (!TEMPLATES.includes(st.template)) st.template = 'classic';
+  return st;
+}
+
 function merge(base, saved) {
-  if (!saved || typeof saved !== 'object') return base;
-  const out = Array.isArray(base) ? [] : Object.assign({}, base);
   if (Array.isArray(base)) {
-    return Array.isArray(saved) ? saved.map((item, i) => merge(base[i] ?? (typeof item === 'object' ? {} : ''), item)) : base;
+    if (!Array.isArray(saved)) return base;
+    if (!base.length) return saved.slice();
+    return saved.map(item => merge(base[0], item));
   }
+  if (!saved || typeof saved !== 'object') {
+    return typeof saved === typeof base ? saved : base;
+  }
+  if (!Object.keys(base).length) return saved;
+  const out = Object.assign({}, base);
   for (const k of Object.keys(base)) {
     if (saved[k] === undefined) continue;
-    if (base[k] && typeof base[k] === 'object' && !Array.isArray(base[k])) out[k] = merge(base[k], saved[k]);
+    if (Array.isArray(base[k])) out[k] = merge(base[k], saved[k]);
+    else if (base[k] && typeof base[k] === 'object') out[k] = merge(base[k], saved[k]);
     else out[k] = saved[k];
   }
   return out;
@@ -666,8 +694,9 @@ document.addEventListener('click', e => {
 });
 
 function scrollLastIntoView(kind) {
-  const all = $$(`[data-k="${kind}"]`);
-  if (all.length) all[0].closest('.entry').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  const boxes = $$(`[data-k="${kind}"]`).map(el => el.closest('.entry')).filter(Boolean);
+  const last = boxes[boxes.length - 1];
+  if (last) last.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
 /* إضافة مهارة */
