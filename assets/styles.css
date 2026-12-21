@@ -138,3 +138,14 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
 .why li{font-size:14px;color:var(--muted);line-height:1.7;padding:8px 0;border-top:1px solid var(--line)}
 .why li:first-child{border-top:0;padding-top:0}
 .why strong{color:var(--ink);font-weight:700}
+
+/* بطاقة أداة لم تُنشر بعد */
+.tool-card--soon{background:#fbfcfc;border-style:dashed;cursor:default}
+.tool-card--soon:active{border-color:var(--line);background:#fbfcfc}
+.tool-card--soon .tool-icon{background:#eef2f1;color:var(--muted)}
+.soon-badge{
+  display:inline-block;vertical-align:middle;margin-inline-start:6px;
+  font-size:11px;font-weight:700;color:var(--muted);background:#eef2f1;
+  padding:2px 8px;border-radius:999px
+}
+.tool-cta--soon{color:var(--muted);font-weight:600}
