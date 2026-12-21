@@ -1,10 +1,10 @@
-# hasibat · حاسبات
+# waraq · ورق
 
-أدوات مغربية مجانية تعمل داخل المتصفح. لا تسجيل، لا إعلانات، لا تتبع.
+**ورق** — أدوات مغربية مجانية تعمل داخل المتصفح. لا تسجيل، لا إعلانات، لا تتبع.
 
 Free Arabic tools that run in the browser. No signup, no ads, no tracking.
 
-- **Live:** https://hasibat.web.app
+- **Live:** https://hasibat.web.app (the site moves to waraq.web.app once the PDF tools ship)
 - **الأدوات:** أدوات PDF (`/pdf/`) · مولّد السيرة الذاتية (`/cv/`)
 - **Stack:** HTML + CSS + vanilla JavaScript. No framework, no build step.
 - **Language:** Arabic, RTL, mobile-first (360px and up).
@@ -44,7 +44,7 @@ firebase deploy --only hosting:hasibat --project focusly-web
 
 ## أداة مسحوبة: حاسبة الأجر الصافي
 
-بدأ الموقع بحاسبة الأجر الصافي (قواعد 2026). سُحبت من الصفحة الرئيسية، والكود ما زال في `assets/app.js` مع طريقة الحساب ومصادرها، للرجوع إليها أو لإعادة نشرها في صفحة مستقلة لاحقاً.
+بدأ الموقع (تحت اسم hasibat) بحاسبة الأجر الصافي (قواعد 2026). سُحبت من الصفحة الرئيسية، والكود ما زال في `assets/app.js` مع طريقة الحساب ومصادرها، للرجوع إليها أو لإعادة نشرها في صفحة مستقلة لاحقاً.
 
 | السطر | القاعدة (2026) |
 | --- | --- |
