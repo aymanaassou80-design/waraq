@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أدوات PDF في المتصفح: دمج، تقسيم، تحويل وتصغير | ورق</title>
+<meta name="description" content="دمج ملفات PDF، تقسيم الصفحات، تحويل الصور إلى PDF وPDF إلى صور، تدوير الصفحات وتصغير الحجم. كل شيء داخل متصفحك: الملف ما كيخرجش من جهازك، بلا حساب وبلا تسجيل.">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ورق">
+<meta property="og:locale" content="ar_MA">
+<meta property="og:title" content="أدوات PDF تعمل داخل المتصفح — ورق">
+<meta property="og:description" content="دمج، تقسيم، تحويل، تدوير وتصغير ملفات PDF. ملفاتك ما كتخرجش من جهازك.">
+<meta property="og:url" content="https://hasibat.web.app/pdf/">
+<meta property="og:image" content="https://hasibat.web.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://hasibat.web.app/pdf/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="pdf.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="header-top">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">و</span>
+        <span class="brand-name">ورق</span>
+      </a>
+    </div>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="/#tools">الأدوات</a>
+      <a href="/#how">كيفاش كيخدم</a>
+      <a href="/privacy/">الخصوصية</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>أدوات PDF</h1>
+    <p class="lede">دمج، تقسيم، تحويل، تدوير وتصغير ملفات PDF. كل شيء يحدث داخل متصفحك: ملفك لا يُرسل إلى أي سيرفر، ولا حاجة إلى حساب.</p>
+    <ul class="trust">
+      <li><span aria-hidden="true">🔒</span> ملفك يبقى في هاتفك</li>
+      <li><span aria-hidden="true">⚡</span> بلا انتظار رفع وتحميل</li>
+      <li><span aria-hidden="true">✓</span> مجاني وبلا تسجيل</li>
+    </ul>
+  </section>
+
+  <nav class="toolnav" id="toolnav" aria-label="اختيار الأداة">
+    <button type="button" class="tab on" data-tool="merge">دمج</button>
+    <button type="button" class="tab" data-tool="split">تقسيم</button>
+    <button type="button" class="tab" data-tool="img2pdf">صور إلى PDF</button>
+    <button type="button" class="tab" data-tool="pdf2img">PDF إلى صور</button>
+    <button type="button" class="tab" data-tool="rotate">تدوير</button>
+    <button type="button" class="tab" data-tool="shrink">تصغير الحجم</button>
+  </nav>
+
+  <!-- ============ 1. دمج ============ -->
+  <section class="card panel" id="panel-merge" data-panel="merge">
+    <h2 class="tool-h">دمج ملفات PDF</h2>
+    <p class="tool-sub">أضف ملفين أو أكثر، رتّبهم كما تريد، واحصل على ملف واحد.</p>
+
+    <label class="drop" id="drop-merge" for="file-merge">
+      <span class="drop-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+      </span>
+      <span class="drop-title">أضف ملفات PDF</span>
+      <span class="drop-sub">اسحب الملفات هنا أو اضغط للاختيار</span>
+      <input id="file-merge" type="file" accept="application/pdf,.pdf" multiple hidden>
+    </label>
+
+    <ul class="files" id="list-merge"></ul>
+
+    <div class="opts" id="opts-merge" hidden>
+      <div class="field">
+        <label for="merge-name">اسم الملف الناتج</label>
+        <input id="merge-name" type="text" value="ملف-مدموج" autocomplete="off">
+      </div>
+      <button type="button" class="btn" id="btn-merge">ادمج الملفات</button>
+    </div>
+
+    <div class="prog" id="prog-merge" hidden><div class="prog-track"><div class="prog-bar"></div></div><p class="prog-text"></p></div>
+    <div class="results" id="res-merge"></div>
+  </section>
+
+  <!-- ============ 2. تقسيم ============ -->
+  <section class="card panel" id="panel-split" data-panel="split" hidden>
+    <h2 class="tool-h">تقسيم واستخراج الصفحات</h2>
+    <p class="tool-sub">اضغط على الصفحات التي تريدها، أو اكتب النطاق. تحصل على ملف واحد أو ملفات منفصلة.</p>
+
+    <label class="drop" id="drop-split" for="file-split">
+      <span class="drop-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+      </span>
+      <span class="drop-title">أضف ملف PDF</span>
+      <span class="drop-sub">اسحب الملف هنا أو اضغط للاختيار</span>
+      <input id="file-split" type="file" accept="application/pdf,.pdf" hidden>
+    </label>
+
+    <div id="split-body" hidden>
+      <div class="filebar">
+        <span class="filebar-name" id="split-fname"></span>
+        <button type="button" class="linkbtn" id="split-clear">تغيير الملف</button>
+      </div>
+
+      <div class="pagesbar">
+        <span class="pagesbar-count" id="split-count"></span>
+        <div class="pagesbar-actions">
+          <button type="button" class="chip" data-sel="all" data-for="split">الكل</button>
+          <button type="button" class="chip" data-sel="none" data-for="split">لا شيء</button>
+          <button type="button" class="chip" data-sel="odd" data-for="split">الفردية</button>
+          <button type="button" class="chip" data-sel="even" data-for="split">الزوجية</button>
+        </div>
+      </div>
+
+      <div class="pgrid" id="split-grid"></div>
+
+      <div class="field">
+        <label for="split-range">أو اكتب النطاق</label>
+        <input id="split-range" type="text" inputmode="numeric" dir="ltr" placeholder="1-3, 5, 8-10" autocomplete="off">
+        <p class="hint">النطاقات مفصولة بفاصلة، مثال: 1-3, 5, 8-10. الصفحات المختارة أعلاه تتحدّث تلقائياً.</p>
+      </div>
+
+      <fieldset class="radios">
+        <legend>طريقة الإخراج</legend>
+        <label class="radio"><input type="radio" name="split-mode" value="one" checked> <span>ملف واحد بالصفحات المختارة</span></label>
+        <label class="radio"><input type="radio" name="split-mode" value="each"> <span>ملف لكل صفحة</span></label>
+        <label class="radio"><input type="radio" name="split-mode" value="chunks"> <span>ملف لكل نطاق كتبته</span></label>
+      </fieldset>
+
+      <button type="button" class="btn" id="btn-split">استخرج الصفحات</button>
+    </div>
+
+    <div class="prog" id="prog-split" hidden><div class="prog-track"><div class="prog-bar"></div></div><p class="prog-text"></p></div>
+    <div class="results" id="res-split"></div>
+  </section>
+
+  <!-- ============ 3. صور إلى PDF ============ -->
+  <section class="card panel" id="panel-img2pdf" data-panel="img2pdf" hidden>
+    <h2 class="tool-h">صور إلى PDF</h2>
+    <p class="tool-sub">حوّل صور JPG وPNG وWebP إلى ملف PDF، صورة في كل صفحة.</p>
+
+    <label class="drop" id="drop-img2pdf" for="file-img2pdf">
+      <span class="drop-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/></svg>
+      </span>
+      <span class="drop-title">أضف الصور</span>
+      <span class="drop-sub">اسحب الصور هنا أو اضغط للاختيار</span>
+      <input id="file-img2pdf" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden>
+    </label>
+
+    <ul class="files" id="list-img2pdf"></ul>
+
+    <div class="opts" id="opts-img2pdf" hidden>
+      <div class="field">
+        <label for="i2p-size">مقاس الصفحة</label>
+        <select id="i2p-size">
+          <option value="a4" selected>A4 (210 × 297 مم)</option>
+          <option value="letter">Letter (8.5 × 11 إنش)</option>
+          <option value="fit">بحجم الصورة نفسها</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="i2p-orient">الاتجاه</label>
+        <select id="i2p-orient">
+          <option value="auto" selected>تلقائي حسب الصورة</option>
+          <option value="portrait">طولي دائماً</option>
+          <option value="landscape">عرضي دائماً</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="i2p-margin">الهامش</label>
+        <select id="i2p-margin">
+          <option value="0" selected>بلا هامش</option>
+          <option value="28">هامش 10 مم</option>
+          <option value="57">هامش 20 مم</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="i2p-name">اسم الملف الناتج</label>
+        <input id="i2p-name" type="text" value="صور" autocomplete="off">
+      </div>
+      <button type="button" class="btn" id="btn-img2pdf">أنشئ ملف PDF</button>
+    </div>
+
+    <div class="prog" id="prog-img2pdf" hidden><div class="prog-track"><div class="prog-bar"></div></div><p class="prog-text"></p></div>
+    <div class="results" id="res-img2pdf"></div>
+  </section>
+
+  <!-- ============ 4. PDF إلى صور ============ -->
+  <section class="card panel" id="panel-pdf2img" data-panel="pdf2img" hidden>
+    <h2 class="tool-h">PDF إلى صور</h2>
+    <p class="tool-sub">حوّل صفحات PDF إلى صور PNG أو JPG، وحمّلها فرادى أو في ملف مضغوط.</p>
+
+    <label class="drop" id="drop-pdf2img" for="file-pdf2img">
+      <span class="drop-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/></svg>
+      </span>
+      <span class="drop-title">أضف ملف PDF</span>
+      <span class="drop-sub">اسحب الملف هنا أو اضغط للاختيار</span>
+      <input id="file-pdf2img" type="file" accept="application/pdf,.pdf" hidden>
+    </label>
+
+    <div id="pdf2img-body" hidden>
+      <div class="filebar">
+        <span class="filebar-name" id="pdf2img-fname"></span>
+        <button type="button" class="linkbtn" id="pdf2img-clear">تغيير الملف</button>
+      </div>
+
+      <div class="field">
+        <label for="p2i-format">الصيغة</label>
+        <select id="p2i-format">
+          <option value="png" selected>PNG (أوضح للنصوص)</option>
+          <option value="jpeg">JPG (أصغر حجماً)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="p2i-scale">الدقة</label>
+        <select id="p2i-scale">
+          <option value="1">عادية (72 نقطة/إنش)</option>
+          <option value="2" selected>عالية (144 نقطة/إنش)</option>
+          <option value="3">عالية جداً (216 نقطة/إنش)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="p2i-range">الصفحات (اتركه فارغاً لكل الصفحات)</label>
+        <input id="p2i-range" type="text" inputmode="numeric" dir="ltr" placeholder="1-4, 7" autocomplete="off">
+      </div>
+
+      <button type="button" class="btn" id="btn-pdf2img">حوّل الصفحات</button>
+    </div>
+
+    <div class="prog" id="prog-pdf2img" hidden><div class="prog-track"><div class="prog-bar"></div></div><p class="prog-text"></p></div>
+    <div class="results" id="res-pdf2img"></div>
+  </section>
+
+  <!-- ============ 5. تدوير ============ -->
+  <section class="card panel" id="panel-rotate" data-panel="rotate" hidden>
+    <h2 class="tool-h">تدوير الصفحات</h2>
+    <p class="tool-sub">اختر الصفحات المقلوبة أو المائلة، دوّرها، ثم حمّل الملف. بقية الصفحات تبقى كما هي.</p>
+
+    <label class="drop" id="drop-rotate" for="file-rotate">
+      <span class="drop-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2.6 5.9"/><path d="M4 20v-5h5"/></svg>
+      </span>
+      <span class="drop-title">أضف ملف PDF</span>
+      <span class="drop-sub">اسحب الملف هنا أو اضغط للاختيار</span>
+      <input id="file-rotate" type="file" accept="application/pdf,.pdf" hidden>
+    </label>
+
+    <div id="rotate-body" hidden>
+      <div class="filebar">
+        <span class="filebar-name" id="rotate-fname"></span>
+        <button type="button" class="linkbtn" id="rotate-clear">تغيير الملف</button>
+      </div>
+
+      <div class="pagesbar">
+        <span class="pagesbar-count" id="rotate-count"></span>
+        <div class="pagesbar-actions">
+          <button type="button" class="chip" data-sel="all" data-for="rotate">الكل</button>
+          <button type="button" class="chip" data-sel="none" data-for="rotate">لا شيء</button>
+        </div>
+      </div>
+
+      <div class="pgrid" id="rotate-grid"></div>
+
+      <div class="rotbar">
+        <button type="button" class="btn btn--ghost" id="rot-left">↺ 90° يساراً</button>
+        <button type="button" class="btn btn--ghost" id="rot-right">↻ 90° يميناً</button>
+        <button type="button" class="btn btn--ghost" id="rot-180">180°</button>
+      </div>
+
+      <button type="button" class="btn" id="btn-rotate">حمّل الملف المدوّر</button>
+    </div>
+
+    <div class="prog" id="prog-rotate" hidden><div class="prog-track"><div class="prog-bar"></div></div><p class="prog-text"></p></div>
+    <div class="results" id="res-rotate"></div>
+  </section>
+
+  <!-- ============ 6. تصغير الحجم ============ -->
+  <section class="card panel" id="panel-shrink" data-panel="shrink" hidden>
+    <h2 class="tool-h">تصغير حجم PDF</h2>
+    <p class="tool-sub">قلّل الحجم داخل المتصفح. اقرأ حدود الأداة قبل الاستعمال، حتى تعرف بالضبط ما تحصل عليه.</p>
+
+    <label class="drop" id="drop-shrink" for="file-shrink">
+      <span class="drop-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/><path d="M9 12h6"/></svg>
+      </span>
+      <span class="drop-title">أضف ملف PDF</span>
+      <span class="drop-sub">اسحب الملف هنا أو اضغط للاختيار</span>
+      <input id="file-shrink" type="file" accept="application/pdf,.pdf" hidden>
+    </label>
+
+    <div id="shrink-body" hidden>
+      <div class="filebar">
+        <span class="filebar-name" id="shrink-fname"></span>
+        <button type="button" class="linkbtn" id="shrink-clear">تغيير الملف</button>
+      </div>
+
+      <fieldset class="radios">
+        <legend>طريقة التصغير</legend>
+        <label class="radio"><input type="radio" name="shrink-mode" value="raster" checked> <span>تصغير حقيقي: الصفحات تصبح صوراً</span></label>
+        <label class="radio"><input type="radio" name="shrink-mode" value="meta"> <span>حذف البيانات الوصفية فقط، مع الحفاظ على النص</span></label>
+      </fieldset>
+
+      <div id="shrink-raster-opts">
+        <div class="field">
+          <label for="shrink-dpi">دقة الصفحة</label>
+          <select id="shrink-dpi">
+            <option value="72">منخفضة (72) — أصغر حجم</option>
+            <option value="100" selected>متوسطة (100) — مناسبة للقراءة على الهاتف</option>
+            <option value="150">عالية (150) — للطباعة الخفيفة</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="shrink-quality">جودة الصورة</label>
+          <select id="shrink-quality">
+            <option value="0.55">منخفضة</option>
+            <option value="0.7" selected>متوسطة</option>
+            <option value="0.85">عالية</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" class="btn" id="btn-shrink">صغّر الملف</button>
+    </div>
+
+    <div class="prog" id="prog-shrink" hidden><div class="prog-track"><div class="prog-bar"></div></div><p class="prog-text"></p></div>
+    <div class="results" id="res-shrink"></div>
+
+    <div class="limit">
+      <p class="limit-title">ما الذي تفعله الأداة بالضبط، وما لا تستطيعه</p>
+      <p><strong>التصغير الحقيقي:</strong> تُحوَّل كل صفحة إلى صورة JPEG بالدقة والجودة التي تختارها، ثم يُبنى ملف PDF جديد من هذه الصور. الحجم يصغر كثيراً في الغالب، لكن النص لا يبقى قابلاً للتحديد أو البحث، وتضيع الروابط والنماذج وحقول التعبئة.</p>
+      <p><strong>حذف البيانات الوصفية فقط:</strong> يحذف المعلومات الوصفية والكائنات غير المستعملة ويحفظ الملف من جديد، فالنص يبقى كما هو. لكن الفرق في الحجم غالباً صغير، وقد يكون صفراً أو حتى أكبر قليلاً.</p>
+      <p>لا تستطيع الأداة إعادة ضغط الصور المدمجة داخل الملف دون تحويل الصفحات إلى صور، ولا تفعل ذلك سراً: إن اخترت الخيار الأول فأنت تعرف أن النص سيصبح صورة.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">ورق</p>
+      <p class="footer-line">هذه الأدوات تعمل بالكامل داخل متصفحك. ملفاتك ما كتطلعش لأي سيرفر وما كتخزنش عندنا، وما كاينش حساب وما كاينش تتبع. منين تسد الصفحة، ما كيبقاش من ملفك شي حاجة عندنا، حيت ما وصلناش أصلاً.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="/">الأدوات</a></li>
+      <li><a href="/#how">كيفاش كيخدم</a></li>
+      <li><a href="/privacy/">الخصوصية</a></li>
+    </ul>
+  </div>
+  <div class="wrap"><p class="footer-copy">ورق — أدوات مغربية مجانية.</p></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
