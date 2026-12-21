@@ -131,3 +131,10 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
   .card{padding:24px}
   .result-value{font-size:44px}
 }
+
+/* لماذا هنا */
+.why h2{font-size:18px;margin:0 0 10px}
+.why ul{margin:0;padding:0;list-style:none}
+.why li{font-size:14px;color:var(--muted);line-height:1.7;padding:8px 0;border-top:1px solid var(--line)}
+.why li:first-child{border-top:0;padding-top:0}
+.why strong{color:var(--ink);font-weight:700}
