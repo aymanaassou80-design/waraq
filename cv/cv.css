@@ -318,3 +318,87 @@ body.preview-only .preview-panel{display:block!important;background:#fff;border:
   border-radius:9px;padding:7px 11px;font-size:13px;color:var(--brand);cursor:pointer;font-weight:600}
 .file-btn:hover{background:var(--brand-soft);border-color:var(--brand)}
 .photo-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* ================= قوالب إضافية ================= */
+.seg-items{flex-wrap:wrap}
+
+/* --- مساري: خط زمني --- */
+.tpl-timeline .page-inner{padding:17mm 17mm 15mm;font-family:var(--font-sans)}
+.tpl-timeline .cv-head{padding-bottom:8pt;border-bottom:2pt solid #0f766e;margin-bottom:9pt}
+.tpl-timeline .cv-name{font-size:24pt;font-weight:700;color:#12312b}
+.tpl-timeline .cv-role{font-size:11pt;color:#c08a3e;font-weight:600;margin-top:2pt}
+.tpl-timeline .cv-contact{margin-top:6pt}
+.tpl-timeline .cv-sec{margin-top:12pt}
+.tpl-timeline .cv-sec h2{
+  font-size:10.6pt;color:#0f766e;font-weight:700;margin-bottom:7pt;
+  display:flex;align-items:center;gap:6pt
+}
+.tpl-timeline .cv-sec h2::after{content:"";flex:1;height:.6pt;background:#dfe5e2}
+.tpl-timeline .tl{display:flex;flex-direction:column}
+.tpl-timeline .tl-item{display:grid;grid-template-columns:25mm 1fr;padding-bottom:9pt}
+.tpl-timeline .tl-item:last-child{padding-bottom:0}
+.tpl-timeline .tl-date{
+  font-size:8.7pt;color:#5d6f78;text-align:end;padding-inline-end:5mm;padding-top:1.4pt;
+  font-variant-numeric:tabular-nums;line-height:1.45
+}
+.tpl-timeline .tl-body{
+  position:relative;padding-inline-start:6mm;border-inline-start:.9pt solid #dbe3e0;padding-bottom:1pt
+}
+.tpl-timeline .tl-item:last-child .tl-body{border-inline-start-color:transparent}
+.tpl-timeline .tl-body::before{
+  content:"";position:absolute;inset-inline-start:-3.1pt;top:2.4pt;width:6pt;height:6pt;border-radius:50%;
+  background:#0f766e;box-shadow:0 0 0 1.6pt #fff
+}
+.tpl-timeline .tl-body .cv-item-title{font-size:10.5pt}
+.tpl-timeline .tl-body .cv-item-sub{font-size:9.6pt;color:#8a7a55;margin-top:1pt}
+.tpl-timeline .tl-body .cv-list{margin-top:3pt}
+.tpl-timeline .cv-sec .cv-body{font-size:10.1pt;line-height:1.75}
+.tpl-timeline .cv-skills span{border-color:#dbe3e0}
+
+/* --- عمودان: عمود جانبي فاتح على الجهة اليسرى --- */
+.page.tpl-sidebar{display:flex;flex-direction:row-reverse}
+.page[lang="fr"].tpl-sidebar,.page[lang="en"].tpl-sidebar{flex-direction:row}
+.tpl-sidebar .sb{width:60mm;flex:none;background:#f4f1e9;display:flex;flex-direction:column}
+.tpl-sidebar .sb-name{background:#0f766e;color:#fff;padding:13mm 7mm 9mm}
+.tpl-sidebar .sb-name h1{margin:0;font-size:16.5pt;line-height:1.25;font-weight:700}
+.tpl-sidebar .sb-name p{margin:3pt 0 0;font-size:9.4pt;color:#c2e2da;line-height:1.4}
+.tpl-sidebar .sb-body{padding:7mm 7mm;font-size:9.2pt;color:#3d4a50}
+.tpl-sidebar .sb-body h3{
+  font-size:8.4pt;color:#8a7a55;margin:9pt 0 4pt;font-weight:700;letter-spacing:.5pt;text-transform:uppercase
+}
+.tpl-sidebar .sb-body h3:first-child{margin-top:0}
+.page[lang="ar"].tpl-sidebar .sb-body h3{letter-spacing:0;text-transform:none;font-size:9.6pt}
+.tpl-sidebar .sb-body .cv-contact{flex-direction:column;gap:3.5pt;font-size:8.7pt;color:#3d4a50}
+.tpl-sidebar .sb-body .cv-contact li::before{content:none}
+.tpl-sidebar .sb-body .cv-skills{gap:3pt}
+.tpl-sidebar .sb-body .cv-skills span{border-color:#ded5c2;background:#fff;color:#3d4a50;font-size:9pt}
+.tpl-sidebar .sb-body .cv-langs{flex-direction:column;gap:3pt;font-size:9pt}
+.tpl-sidebar .page-inner{padding:14mm 12mm;font-family:var(--font-sans)}
+.tpl-sidebar .cv-sec{margin-top:11pt}
+.tpl-sidebar .cv-sec:first-child{margin-top:0}
+.tpl-sidebar .cv-sec h2{font-size:10.4pt;color:#0f766e;margin-bottom:5pt;display:flex;align-items:center;gap:6pt}
+.tpl-sidebar .cv-sec h2::after{content:"";flex:1;height:.6pt;background:#e6e0d2}
+.tpl-sidebar .cv-item-title{font-size:10.6pt}
+.tpl-sidebar .cv-item-sub{color:#8a7a55}
+.tpl-sidebar .cv-sec .cv-body{font-size:10.1pt;line-height:1.72}
+
+/* --- بصري: صورة كبيرة في الرأس --- */
+.tpl-photo .page-inner{padding:18mm 20mm 16mm;font-family:var(--font-sans);position:relative}
+.tpl-photo .page-inner::before{content:"";position:absolute;inset-inline:0;top:0;height:6mm;background:#0f766e}
+.tpl-photo .cv-head{display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:6pt}
+.tpl-photo .cv-photo{width:30mm;height:30mm;border-radius:50%;object-fit:cover;margin-bottom:7pt}
+.tpl-photo .monogram{
+  width:30mm;height:30mm;border-radius:50%;background:#0f766e;color:#fff;
+  display:grid;place-items:center;font-size:23pt;font-weight:700;margin-bottom:7pt;line-height:1
+}
+.tpl-photo .cv-name{font-size:25pt;font-weight:700;color:#12262a}
+.tpl-photo .cv-role{font-size:10.6pt;color:#b07c33;font-weight:600;margin-top:3pt}
+.tpl-photo .cv-contact{justify-content:center;margin-top:8pt;color:#5d6f78;font-size:9.2pt}
+.tpl-photo .cv-sec{margin-top:15pt}
+.tpl-photo .cv-sec h2{font-size:9.5pt;color:#0f766e;font-weight:700;margin-bottom:6pt;line-height:1.2}
+.tpl-photo .cv-sec h2::after{content:"";display:block;width:10mm;height:1.3pt;background:#c08a3e;margin-top:3pt}
+.tpl-photo .cv-sec .cv-body{font-size:10.1pt;line-height:1.8}
+.tpl-photo .cv-item-title{font-size:10.6pt}
+.tpl-photo .cv-item-sub{color:#b07c33}
+.tpl-photo .cv-skills span{border-color:#e2ddd0;background:#faf8f3}
+.tpl-photo .cv-skills{justify-content:flex-start}
