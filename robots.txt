@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hasibat.web.app/sitemap.xml
+Sitemap: https://waraq.web.app/sitemap.xml

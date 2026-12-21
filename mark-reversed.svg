@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <title>ورق mark, reversed for teal</title>
+  <defs>
+    <clipPath id="badgeA">
+      <path d="M 45.0 0 H 700.0 L 1000.0 300.0 V 955.0 A 45.0 45.0 0 0 1 955.0 1000.0 H 45.0 A 45.0 45.0 0 0 1 0 955.0 V 45.0 A 45.0 45.0 0 0 1 45.0 0 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#badgeA)">
+    <rect x="0" y="0" width="1000" height="1000" fill="#faf8f4"/>
+    <path d="M 320.52 748.0 L 365.32 748.0 Q 648.12 790.0 572.176 504.854 A 133.56 126.0 0 1 1 430.624 291.146 A 133.56 126.0 0 1 1 572.176 504.854" fill="none" stroke="#0f766e" stroke-width="84.0"
+          stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M 724.0 2.0 L 998.0 276.0 L 724.0 276.0 Z" fill="#0f766e"/>
+</svg>

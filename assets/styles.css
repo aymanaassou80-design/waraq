@@ -109,16 +109,24 @@ h3{font-size:var(--fs-h3);margin:0 0 var(--sp-2)}
 .tool-desc{font-size:var(--fs-sm);color:var(--muted);line-height:1.6}
 .tool-cta{margin-top:var(--sp-2);font-size:var(--fs-sm);font-weight:700;color:var(--brand)}
 
-/* بطاقة أداة لم تُنشر بعد */
-.tool-card--soon{background:#fbfcfc;border-style:dashed;cursor:default}
-.tool-card--soon:active{border-color:var(--line)}
-.tool-card--soon .tool-icon{background:#eef2f1;color:var(--muted)}
-.soon-badge{
-  display:inline-block;vertical-align:middle;margin-inline-start:6px;
-  font-size:var(--fs-xs);font-weight:700;color:var(--muted);background:#eef2f1;
-  padding:2px var(--sp-2);border-radius:999px
+.tool-card[hidden]{display:none}
+
+/* سطر الوعد بجانب الفعل الأساسي */
+.promise{
+  display:inline-flex;align-items:center;gap:6px;margin:var(--sp-3) 0 0;
+  font-size:var(--fs-sm);font-weight:600;color:var(--brand-ink);
+  background:var(--brand-soft);padding:8px 12px;border-radius:12px;line-height:1.6
 }
-.tool-cta--soon{color:var(--muted);font-weight:600}
+
+/* صف التصنيفات */
+.cat-row{display:flex;gap:var(--sp-2);overflow-x:auto;padding:0 0 var(--sp-3);margin:0}
+.chip{
+  flex:0 0 auto;font:inherit;font-size:var(--fs-sm);font-weight:600;color:var(--ink-2);
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:6px 14px;cursor:pointer
+}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.cat-empty{margin:var(--sp-3) 0 0;font-size:var(--fs-sm);color:var(--muted)}
 
 /* ===== الخطوات ===== */
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-3)}
@@ -180,3 +188,6 @@ h3{font-size:var(--fs-h3);margin:0 0 var(--sp-2)}
   .card{padding:var(--sp-5)}
   .footer-inner{flex-direction:row;align-items:center;justify-content:space-between}
 }
+
+/* شعار ورق */
+.brand-logo{width:34px;height:34px;display:block;flex:0 0 auto}
